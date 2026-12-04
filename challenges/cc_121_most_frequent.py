@@ -2,34 +2,27 @@
 
 # Most Frequent
 # Given an array of elements, return the element that appears most frequently.
-
-# There will always be a single most frequent element.
+#
+# - There will always be a single most frequent element.
 from collections import Counter
+from collections.abc import Hashable
 
 from pytest import mark
 
-# def most_frequent(arr: list[T]) -> T:
-#     count = Counter(arr)
-#     return max(count, key=count.get)  # type: ignore[arg-type]
 
+def most_frequent[T: Hashable](arr: list[T]) -> T:
+    """Return the most frequent element in the array.
 
-# def most_frequent(arr: list[T]) -> T:
-#     count = Counter(arr)
-#     most_common_element, _ = count.most_common(1)[0]
-#     return most_common_element
+    Args:
+        arr: The input array of elements.
 
-
-def most_frequent[T](arr: list[T]) -> T:
+    Returns:
+        The element that appears most frequently in the input array.
+    """
     return Counter(arr).most_common(1)[0][0]
 
 
-# def most_frequent(arr: list[T]) -> T:
-#     count = Counter(arr)
-#     (most_common_element, _), *_ = count.most_common(1)
-#     return most_common_element
-
-
-tests = [
+tests: list[tuple[list[Hashable], Hashable]] = [
     (['a', 'b', 'a', 'c'], 'a'),
     ([2, 3, 5, 2, 6, 3, 2, 7, 2, 9], 2),
     ([True, False, 'False', 'True', False], False),
