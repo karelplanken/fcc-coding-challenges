@@ -1,57 +1,60 @@
 """Daily Coding Challenge #118 (2025-12-06) - freeCodeCamp.org."""
 
 # Date Formatter
-# Given a date in the format "Month day, year", return the date in the
-# format "YYYY-MM-DD".
-
-# The given month will be the full English month name. For example: "January",
-# "February", etc. In the return value, pad the month and day with leading zeros
-# if necessary to ensure two digits. For example, given "December 6, 2025",
-# return "2025-12-06".
+# Given a date in the format "Month day, year", return the date in the format
+# "YYYY-MM-DD".
+#
+# - The given month will be the full English month name. For example: "January",
+#   "February", etc.
+# - In the return value, pad the month and day with leading zeros if necessary to ensure
+#   two digits.
+#
+# For example, given "December 6, 2025", return "2025-12-06".
+from datetime import date
 from types import MappingProxyType
 
 from pytest import mark
 
-MONTHS = MappingProxyType(
-    {
-        'January': 1,
-        'February': 2,
-        'March': 3,
-        'April': 4,
-        'May': 5,
-        'June': 6,
-        'July': 7,
-        'August': 8,
-        'September': 9,
-        'October': 10,
-        'November': 11,
-        'December': 12,
-    }
-)
-
-
-# def format_date(date_string: str) -> str:
-#     # This does not work since test data contain years with less than 4 digits
-#     # from datetime import date
-#     # Parse the input date string
-#     # parsed_date = date.strptime(date_string, "%B %d, %Y")
-#     # return parsed_date.strftime("%Y-%m-%d")
-
-#     month_str, day_year = date_string.split(' ', 1)
-#     day_str, year_str = day_year.split(', ')
-#     month_num = MONTHS[month_str]
-
-#     return f'{year_str}-{month_num:02d}-{day_str.zfill(2)}'
-
-# def format_date(date_string: str) -> str:
-#     parts = date_string.replace(',', '').split()
-#     month, day, year = parts[0], parts[1], parts[2]
-#     return f'{year}-{MONTHS[month]:02d}-{day.zfill(2)}'
+_MONTHS = MappingProxyType({
+    'January': 1,
+    'February': 2,
+    'March': 3,
+    'April': 4,
+    'May': 5,
+    'June': 6,
+    'July': 7,
+    'August': 8,
+    'September': 9,
+    'October': 10,
+    'November': 11,
+    'December': 12,
+})
 
 
 def format_date(date_string: str) -> str:
-    m, d, y = date_string.replace(',', '').split()
-    return f'{y}-{MONTHS[m]:02d}-{d.zfill(2)}'
+    """Format a date string from "Month day, year" to "YYYY-MM-DD".
+
+    Args:
+        date_string: A date in the format "Month day, year", with the month
+            as a full English month name.
+
+    Returns:
+        The date as "YYYY-MM-DD", with month and day zero-padded. The year
+        is not padded, so year 512 gives "512-09-07".
+
+    Raises:
+        ValueError: If the input is malformed, names an unknown month, or
+            is not a real calendar date.
+    """
+    try:
+        month_name, day, year = date_string.replace(',', '').split()
+        parsed = date(int(year), _MONTHS[month_name], int(day))
+    except (KeyError, ValueError) as e:
+        msg = f'Input date is invalid: {date_string!r}'
+        raise ValueError(msg) from e
+
+    # Not isoformat() or strftime('%Y'): those pad or vary the year.
+    return f'{parsed.year}-{parsed.month:02d}-{parsed.day:02d}'
 
 
 tests = [
