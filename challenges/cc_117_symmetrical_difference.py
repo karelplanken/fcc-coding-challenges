@@ -2,31 +2,39 @@
 
 # Symmetric Difference
 # Given two arrays, return a new array containing the symmetric difference of them.
-
-# The symmetric difference between two sets is the set of values that appear in either
-# set, but not both. Return the values in the order they first appear in the input
-# arrays.
-from typing import Any
+#
+# - The symmetric difference between two sets is the set of values that appear in either
+#   set, but not both.
+# - Return the values in the order they first appear in the input arrays.
+from collections.abc import Hashable
+from itertools import chain
 
 from pytest import mark
 
 
-def difference(arr1: list[Any], arr2: list[Any]) -> list[Any]:
+def difference[T: Hashable](arr1: list[T], arr2: list[T]) -> list[T]:
+    """Return the symmetric difference of two arrays.
+
+    Values appearing in only one array are returned in input order
+    (all of arr1's, then arr2's). Duplicates are preserved.
+
+    Args:
+        arr1: The first array. Elements must be hashable.
+        arr2: The second array. Elements must be hashable.
+
+    Returns:
+        The values of arr1 not in arr2, followed by those of arr2 not in arr1.
+    """
     set1, set2 = set(arr1), set(arr2)
-    # return list(set1.symmetric_difference(set2))  # Doesn't preserve order
-    return [item for item in arr1 if item not in set2] + [
-        item for item in arr2 if item not in set1
-    ]
+    return list(
+        chain(
+            (item for item in arr1 if item not in set2),
+            (item for item in arr2 if item not in set1),
+        )
+    )
 
 
-# def difference(arr1: list[Any], arr2: list[Any]) -> list[Any]:
-#     return [
-#         *[item for item in arr1 if item not in arr2],
-#         *[item for item in arr2 if item not in arr1],
-#     ]
-
-
-tests = [
+tests: list[tuple[list[Hashable], list[Hashable], list[Hashable]]] = [
     ([1, 2, 3], [3, 4, 5], [1, 2, 4, 5]),
     (['a', 'b'], ['c', 'b'], ['a', 'c']),
     ([1, 'a', 2], [2, 'b', 'a'], [1, 'b']),
@@ -35,7 +43,9 @@ tests = [
 
 
 @mark.parametrize('arr1,arr2,expected', tests)
-def test_difference(arr1: list[Any], arr2: list[Any], expected: list[Any]) -> None:
+def test_difference[T: Hashable](
+    arr1: list[T], arr2: list[T], expected: list[T]
+) -> None:
     """Test difference function."""
     assert difference(arr1, arr2) == expected
 
