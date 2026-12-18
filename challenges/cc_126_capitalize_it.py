@@ -3,22 +3,31 @@
 # Capitalize It
 # Given a string title, return a new string formatted in title case using the following
 # rules:
+#
+# - Capitalize the first letter of each word.
+# - Make all other letters in each word lowercase.
+# - Words are always separated by a single space.
+import string
 
-# Capitalize the first letter of each word.
-# Make all other letters in each word lowercase.
-# Words are always separated by a single space.
 from pytest import mark
 
 
 def title_case(title: str) -> str:
-    # str.title() lowers all letters and capitalizes first letter of each word
-    return ' '.join(word.title() for word in title.split(' '))
+    """Return the title-cased version of the input string.
 
+    Assumes that words are separated by a single space.
 
-# def title_case(title: str) -> str:
-#     return ' '.join(map(str.title, title.split(' ')))
+    Args:
+        title: The input string to be converted to title case.
+
+    Returns:
+        The title-cased version of the input string.
+    """
+    return string.capwords(title)
+
 
 tests = [
+    ('', ''),
     ('hello world', 'Hello World'),
     ('the quick brown fox', 'The Quick Brown Fox'),
     ('JAVASCRIPT AND PYTHON', 'Javascript And Python'),
