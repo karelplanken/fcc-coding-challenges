@@ -3,26 +3,29 @@
 # Traveling Shopper
 # Given an amount of money you have, and an array of items you want to buy, determine
 # how many of them you can afford.
-
-# The given amount will be in the format ["Amount", "Currency Code"].
-# For example: ["150.00", "USD"] or ["6000", "JPY"].
-# Each array item you want to purchase will be in the same format.
+#
+# - The given amount will be in the format ["Amount", "Currency Code"]. For example:
+#   ["150.00", "USD"] or ["6000", "JPY"].
+# - Each array item you want to purchase will be in the same format.
+#
 # Use the following exchange rates to convert values:
-
-# Currency	1 Unit Equals
-# USD	1.00 USD
-# EUR	1.10 USD
-# GBP	1.25 USD
-# JPY	0.0070 USD
-# CAD	0.75 USD
-# If you can afford all the items in the list, return "Buy them all!".
-# Otherwise, return "Buy the first X items.", where X is the number of items you can
-# afford when purchased in the order given.
+#
+# |Currency|1 Unit Equals|
+# |--------|-------------|
+# | USD    | 1.00 USD    |
+# | EUR    | 1.10 USD    |
+# | GBP    | 1.25 USD    |
+# | JPY    | 0.0070 USD  |
+# | CAD    | 0.75 USD    |
+#
+# - If you can afford all the items in the list, return "Buy them all!".
+# - Otherwise, return "Buy the first X items.", where X is the number of items you can
+#   afford when purchased in the order given.
 from decimal import Decimal
 
 from pytest import mark
 
-EXCHANGE_RATES = {
+USD_RATES = {
     'USD': Decimal('1.00'),
     'EUR': Decimal('1.10'),
     'GBP': Decimal('1.25'),
@@ -31,21 +34,35 @@ EXCHANGE_RATES = {
 }
 
 
-def to_usd(amount_currency: list[str]) -> Decimal:
-    """Convert any currency amount to USD."""
-    amount, currency = amount_currency
-    return Decimal(amount) * EXCHANGE_RATES[currency]
+def _to_usd(amount: str, currency: str) -> Decimal:
+    """Convert an amount in a given currency to USD.
+
+    Args:
+        amount: The amount of money to convert.
+        currency: Currency code; must be a key of `USD_RATES`.
+
+    Returns:
+        The amount converted to USD.
+    """
+    return Decimal(amount) * USD_RATES[currency]
 
 
 def buy_items(funds: list[str], items: list[list[str]]) -> str:
-    available = to_usd(funds)
-    total_cost = Decimal(0)
+    """Determine how many items can be bought, in order, with the given funds.
 
-    for i, item in enumerate(items):
-        item_cost = to_usd(item)
-        if total_cost + item_cost > available:
-            return f'Buy the first {i} items.'
-        total_cost += item_cost
+    Args:
+        funds: Amount and currency code of the available funds.
+        items: Amount and currency code of each item, in purchase order.
+
+    Returns:
+        A message stating that all items, or only the first X, are affordable.
+    """
+    remaining = _to_usd(*funds)
+
+    for affordable, item in enumerate(items):
+        remaining -= _to_usd(*item)
+        if remaining < 0:
+            return f'Buy the first {affordable} items.'
 
     return 'Buy them all!'
 
