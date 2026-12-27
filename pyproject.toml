@@ -1,30 +1,43 @@
 # Project metadata --------------------------------------------------------------------
 [project]
-name = "fcc-coding-challenges"
+name = "fcc_coding_challenges"
 version = "0.1.0"
-description = "Personal repo containing Python solutions to the freeCodeCamp Daily Coding Challenges."
+description = "Python solutions to the freeCodeCamp Daily Coding Challenges"
 requires-python = ">=3.14"
 readme = "README.md"
-authors = [{ name = "Karel Planken", email = "71339309+karelplanken@users.noreply.github.com" }]
+authors = [{ name = "Karel Planken" }]
+keywords = []
 dependencies = []
 
 # Dev dependencies --------------------------------------------------------------------
-# codespell/complexipy/mypy ship as PyPI wheels, so they live here.
-# gitleaks is a standalone Go binary — install it separately.
+# codespell/commitizen/complexipy/mypy/prek ship as PyPI wheels, so they live here.
+# betterleaks isn't one: prek builds it from its rev in prek.toml.
 [dependency-groups]
 dev = [
     "codespell",
+    "commitizen",
     "complexipy",
-    "mypy>=2.3.1",
-    "prek>=0.4.14",
+    "prek",
     "pytest",
     "pytest-cov",
     "ruff",
+    "mypy",
 ]
 
-# Ruff (lint + format) — ported from .dev-tools/ruff.toml -----------------------------
+# No src/-layout package here, nothing to build/install — see README's PEP 723 note
+# for genuinely standalone scripts.
+[tool.uv]
+package = false
+
+# Ruff (lint + format) — ported 1:1 from your global ruff.toml ------------------------
 [tool.ruff]
+# Where `shared` lives, so its imports are sorted as first-party.
+src = ["scripts"]
 exclude = [
+    # Challenges not reviewed yet, from 113 on. After a review, raise the start
+    # here and in [tool.mypy], [tool.complexipy] and [tool.codespell]. Their
+    # tests do run.
+    "challenges/cc_{11[3-9],1[2-9][0-9],[23][0-9][0-9]}_*.py",
     ".bzr",
     ".direnv",
     ".eggs",
@@ -58,12 +71,44 @@ target-version = "py314"
 
 [tool.ruff.lint]
 preview = true
-select = ["ANN", "C901", "D", "DOC", "E4", "E501", "E7", "E9", "EM101", "EM102", "EM103", "F", "I", "UP"]
-# D417: don't require documentation for every function parameter
-ignore = ["D417"]
+# Everything on; each exception below says why. A ruff bump (pinned in
+# uv.lock) can add rules: fix them or list them here.
+select = ["ALL"]
+ignore = [
+    "COM812",  # missing-trailing-comma: conflicts with the formatter
+    "CPY001",  # missing-copyright-notice: no header in every file
+    "D417",  # undocumented-param: not every parameter needs documenting
+    "Q",  # flake8-quotes: the formatter owns quote style
+    "RUF201",  # rule-codes-in-selectors: codes are what noqa/output use
+]
 fixable = ["ALL"]
 unfixable = []
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.lint.per-file-ignores]
+# pytest style: bare assert, literal expected values, and no __init__.py
+# (pytest imports test files by path).
+"tests/**" = ["INP001", "PLR2004", "S101"]
+# Scripts are run by path, so scripts/ itself needs no __init__.py.
+"scripts/**" = ["INP001"]
+# Scripts print their output; scripts/shared/ is a library and must not.
+"!scripts/shared/**" = ["T201"]
+"challenges/**" = [
+    # From the fixed layout of a challenge file, or its given signature.
+    "ERA001",  # commented-out-code: debugging lines and examples
+    "FBT001",  # boolean-type-hint-positional-argument
+    "INP001",  # implicit-namespace-package: files are run by path
+    "PLR2004",  # magic-value-comparison
+    "PT006",  # pytest-parametrize-names-wrong-type
+    "PT013",  # pytest-incorrect-pytest-import: `from pytest import mark`
+    "PT018",  # pytest-composite-assertion
+    "RUF003",  # ambiguous-unicode-character-comment: freeCodeCamp's text
+    "S101",  # assert
+    # Not checked before the move to the template, and a few reviewed files
+    # break them: remove a line here to work on one.
+    "A001", "B904", "B905", "FURB118", "FURB140", "FURB156", "ISC003",
+    "PYI041", "RET505", "RUF105", "S104", "S311", "SIM110", "TC003",
+]
 
 [tool.ruff.lint.pydocstyle]
 # Also silently disables rules that conflict with "google" (e.g. D413).
@@ -84,6 +129,10 @@ docstring-code-line-length = "dynamic"
 # mypy (type checking) ----------------------------------------------------------------
 [tool.mypy]
 strict = true
+# Lets tests/ import from scripts/, also when checking a single file.
+mypy_path = "scripts"
+# Challenges not reviewed yet: see `exclude` in [tool.ruff].
+exclude = ['^challenges/cc_(11[3-9]|1[2-9][0-9]|[23][0-9][0-9])_']
 # Uncomment if you want file/module targeting instead of passing paths on the CLI:
 # files = ["challenges"]
 
@@ -91,15 +140,38 @@ strict = true
 # for a specific area, e.g.:
 # disallow_untyped_defs = false
 
+# pyright / Pylance (editor type checking) --------------------------------------------
+[tool.pyright]
+# Lets the editor resolve imports from scripts/ in tests/.
+extraPaths = ["scripts"]
+
 # complexipy (cognitive complexity) ---------------------------------------------------
 [tool.complexipy]
 max-complexity-allowed = 15
+# Challenges not reviewed yet: see `exclude` in [tool.ruff].
+exclude = ["challenges/cc_{11[3-9],1[2-9][0-9],[23][0-9][0-9]}_*.py"]
 
 # pytest / coverage -------------------------------------------------------------------
-# --cov-fail-under is a starting point, not a mandate — adjust per project.
+# pythonpath puts scripts/ on sys.path, as running a script does, so tests/
+# can `import example_script` and `from shared.helpers import ...`.
+# --doctest-modules also runs the examples in docstrings. It imports every
+# script to find them, so keep each script's work behind its
+# `if __name__ == '__main__':` guard, or running the tests runs the script.
 [tool.pytest.ini_options]
-addopts = "--cov=challenges --cov-report=term-missing"
+testpaths = ["tests/", "scripts/", "challenges/"]
+# Each challenge file holds its own tests.
+python_files = ["test_*.py", "cc_*.py"]
+pythonpath = ["scripts"]
+addopts = "--doctest-modules --cov=scripts --cov=challenges --cov-report=term-missing"
 
+# Tests run their own code by definition, so counting them would only raise
+# the percentage.
+[tool.coverage.run]
+omit = ["tests/*"]
+
+# fail_under is a starting point, not a mandate — adjust per project.
+# Tests never run a module's `if __name__ == '__main__':` block, so it doesn't
+# count against coverage. (The dots are regex wildcards: either quote style.)
 [tool.coverage.report]
 fail_under = 70
 exclude_also = [
@@ -108,4 +180,5 @@ exclude_also = [
 
 # codespell ---------------------------------------------------------------------------
 [tool.codespell]
-skip = "*.lock,.venv"
+# The cc_ patterns are the challenges not reviewed yet: see `exclude` in [tool.ruff].
+skip = "*.lock,.venv,./challenges/cc_11[3-9]_*,./challenges/cc_1[2-9][0-9]_*,./challenges/cc_[23][0-9][0-9]_*"

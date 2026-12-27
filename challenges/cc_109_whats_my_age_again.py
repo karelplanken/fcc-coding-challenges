@@ -25,7 +25,7 @@ def calculate_age(birthday: str) -> int:
 
     Example:
         >>> calculate_age('1990-05-15')
-        33
+        35
     """
     birth_date = date.fromisoformat(birthday)
     age = _TODAY.year - birth_date.year

@@ -1,0 +1,11 @@
+# Changes here will be overwritten by Copier
+_commit: v4.1.0
+_src_path: gh:karelplanken/python-project-templates
+author_name: Karel Planken
+license_year: '2026'
+project_description: Python solutions to the freeCodeCamp Daily Coding Challenges
+project_keywords: ''
+project_name: fcc-coding-challenges
+project_shape: scripts
+project_slug: fcc_coding_challenges
+python_version: '3.14'
