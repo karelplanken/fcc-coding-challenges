@@ -133,7 +133,7 @@ git switch -c chore/cc-<month>-<year>
 ## Working with a Recurring Branch (e.g. `chore/update-readme`)
 
 Some branches are not tied to a month but to a recurring task — like keeping the
-README up to date. There are two strategies: **re-use** the branch (never delete
+README up to date. There are two strategies: **reuse** the branch (never delete
 it) or **re-create** it from scratch each time. Re-creating is simpler and
 recommended.
 
@@ -163,7 +163,7 @@ gh pr merge --squash --delete-branch
 
 Clean, no history to worry about.
 
-### Re-use
+### Reuse
 
 Omit `--delete-branch` so both the local and remote branch survive the merge.
 When you come back to the branch, it will have stale commits that were already

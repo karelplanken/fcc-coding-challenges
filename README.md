@@ -78,7 +78,8 @@ Every solution in this repo follows the same conventions:
 curl -Ls https://astral.sh/uv/install.sh | sh
 
 # Install dependencies
-uv sync
+just install
+just install-hooks
 ```
 
 ### Run a solution
@@ -90,13 +91,14 @@ uv run python challenges/<name>.py
 ### Run tests
 
 ```bash
-uv run pytest challenges/<name>.py -v --cov --cov-report=term-missing
+just test challenges/<name>.py   # one challenge
+just test                        # all of them
 ```
 
 ### Type checking
 
 ```bash
-uv run mypy --strict challenges/<name>.py
+just check-types challenges/<name>.py
 ```
 
 ---
@@ -148,12 +150,112 @@ fcc-coding-challenges/
 │   └── hard-challenges.md
 ├── justfile
 ├── pyproject.toml
+├── prek.toml
 ├── scripts
 │   ├── assemble_prompt_for_feedback_on_fccdcc.py
 │   ├── fb-fcc-dcc
 │   └── scripts-README.md
+├── tests
 └── uv.lock
 ```
+
+---
+
+## Development
+
+`just check` runs every check on the project. Challenges that haven't been
+reviewed yet are left out of the lint, type, complexity and spelling checks, but
+their tests do run. After a review, raise the first number to leave out: it's in
+`pyproject.toml` four times, in `[tool.ruff]`, `[tool.mypy]`,
+`[tool.complexipy]` and `[tool.codespell]`. To check one file earlier, name it:
+`just check-no-test challenges/<name>.py`.
+
+### Git hooks
+
+First time, right after generating the project:
+
+```bash
+just install                  # if you haven't yet
+git init -b main
+git add -A
+git commit -m "chore: generate project from template"
+just install-hooks            # installs prek's git hook shims (see prek.toml)
+```
+
+Commit the generated files on `main` *before* installing the hooks: once
+they're installed, commits on `main` are blocked and all work happens on
+branches. In a fresh clone, only `just install` and `just install-hooks`
+are needed.
+
+Adding a remote, now or later, is the same either way; the first push of
+`main` to an empty remote passes the hooks:
+
+```bash
+git remote add origin <url>
+git push -u origin main
+```
+
+Or, with the GitHub CLI installed: `gh repo create --source . --push`.
+
+The hooks run formatting, type checks, complexity checks, generic file
+hygiene, spell checking and secret scanning before each commit; commit
+messages are checked against [Conventional Commits](https://www.conventionalcommits.org/)
+(commitizen) as you commit, and again for every pushed commit.
+
+Every push also runs `just check` on the whole project, tests included,
+whichever files changed, and checks the branch name:
+`<type>/<kebab-description>` or
+`<type>/<issue-number>-<kebab-description>`, with type one of `feat`
+`fix` `docs` `style` `refactor` `perf` `test` `build` `ci` `chore`
+`revert` (the commit types) or `hotfix` `release`, lowercase, digits and
+hyphens only (e.g. `feat/csv-export`, `fix/12-empty-input`). `main` is
+exempt.
+
+To skip one hook for a single command, name it in `SKIP`, e.g.
+`SKIP=check git push` to push unfinished work, or
+`SKIP=check-branch-name git push` for an exploratory branch;
+`--no-verify` skips all of them.
+
+The hooks only check commits made in your local repository. Commits that
+GitHub (or another host) creates, like a squash merge, never pass through
+them: with squash merging, the **PR title becomes the commit subject on
+`main`**, so PR titles must follow Conventional Commits too
+(`feat: add CSV export`). To make GitHub always use the PR title, set
+Settings → General → Pull Requests → **Allow squash merging** → default
+commit message to **Pull request title** (or **Pull request title and
+description**). With **Default message**, GitHub's default, a PR with a
+single commit lands as that commit's message instead, so the title you
+reviewed isn't what ends up on `main`. With the GitHub CLI, the same setting is
+`gh api -X PATCH repos/OWNER/REPO -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY`.
+Outside a push, `just check-commits` checks only your commits that aren't
+on the remote yet (`origin/HEAD..HEAD`), so a bad commit already on
+`main` doesn't fail it. To fix one, see "git and GitHub" in the template's
+[tooling gotchas](https://github.com/karelplanken/python-project-templates/blob/main/docs/tooling-gotchas.md).
+
+### Dev commands
+
+```
+just format                 # ruff check --fix + ruff format
+just check-format           # ruff format --check (non-mutating)
+just check-types            # mypy
+just check-complexity       # complexipy
+just check-spelling         # codespell
+just check-secrets          # betterleaks, staged changes only — run before committing
+just check-secrets-history  # betterleaks, every commit in the git history
+just test                   # pytest (tests + doctests) + coverage
+just check                  # format + types + complexity + spelling + test bundle
+```
+
+`check-secrets` is deliberately not part of the `just check` bundle — it
+only makes sense once something's staged. Run it (or rely on the
+`install-hooks` git hook) before every commit.
+
+`codespell`, like `ruff`/`mypy`/`complexipy`, is a venv dependency — its
+pre-commit hook just runs `just check-spelling`, so there's a single pin
+(`pyproject.toml`) and nothing to drift. `betterleaks` isn't a Python
+package, but it has a single pin too: its `rev` in `prek.toml`, which
+prek builds it from. Bump it with `prek autoupdate`, and check that it
+picked a release rather than a pre-release (`-rc`) tag.
 
 ---
 

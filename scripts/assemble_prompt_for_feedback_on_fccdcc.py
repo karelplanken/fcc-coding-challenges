@@ -81,9 +81,9 @@ def strip_blank_lines(lines: list[str]) -> str:
     start = 0
     end = len(lines)
 
-    while start < end and lines[start] == '':
+    while start < end and not lines[start]:
         start += 1
-    while end > start and lines[end - 1] == '':
+    while end > start and not lines[end - 1]:
         end -= 1
 
     return '\n'.join(lines[start:end])
@@ -101,11 +101,10 @@ def extract_challenge_name(description_lines: list[str]) -> str:
     Raises:
         ValueError: If the challenge name line does not start with the expected prefix.
     """
-    if not description_lines[0].startswith(DESCRIPTION_PREFIX):
+    if not description_lines or not description_lines[0].startswith(DESCRIPTION_PREFIX):
         msg = 'invalid challenge name line'
         raise ValueError(msg)
-    challenge_name = description_lines[0].removeprefix(DESCRIPTION_PREFIX).strip()
-    return challenge_name
+    return description_lines[0].removeprefix(DESCRIPTION_PREFIX).strip()
 
 
 def find_section_boundaries(lines: list[str]) -> tuple[int, int]:
@@ -250,11 +249,12 @@ def main(argv: list[str]) -> int:
     Returns:
         An integer exit code (0 for success, 1 for error).
     """
-    if len(argv) < 2:
-        print('Error: missing challenge file path.', file=sys.stderr)
-        return 1
-
-    input_path = Path(argv[1])
+    match argv:
+        case [_, argument]:
+            input_path = Path(argument)
+        case _:
+            print('Error: missing challenge file path.', file=sys.stderr)
+            return 1
 
     try:
         contents = input_path.read_text(encoding='utf-8')
