@@ -173,7 +173,7 @@ omit = ["tests/*"]
 # Tests never run a module's `if __name__ == '__main__':` block, so it doesn't
 # count against coverage. (The dots are regex wildcards: either quote style.)
 [tool.coverage.report]
-fail_under = 70
+fail_under = 80
 exclude_also = [
     'if __name__ == .__main__.:',
 ]
