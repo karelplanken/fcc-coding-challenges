@@ -22,6 +22,14 @@ from pytest import mark
 
 
 def generate_snowflake(crystals: str) -> str:
+    """Generate a snowflake pattern by mirroring each line of the input string.
+
+    Args:
+        crystals: Lines representing the original pattern.
+
+    Returns:
+        Lines in which each line is augmented with its mirror.
+    """
     return '\n'.join(line + line[::-1] for line in crystals.split('\n'))
 
 
