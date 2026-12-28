@@ -3,34 +3,45 @@
 # Markdown Italic Parser
 # Given a string that may include some italic text in Markdown, return the equivalent
 # HTML string.
-
-# Italic text in Markdown is any text that starts and ends with a single asterisk (*)
-# or a single underscore (_).
-# There cannot be any spaces between the text and the asterisk or underscore, but there
-# can be spaces in the text itself.
-# Convert all italic occurrences to HTML i tags and return the string.
+#
+# - Italic text in Markdown is any text that starts and ends with a single asterisk (*)
+#   or a single underscore (_).
+# - There cannot be any spaces between the text and the asterisk or underscore, but
+#   there can be spaces in the text itself.
+# - Convert all italic occurrences to HTML i tags and return the string.
+#
 # For example, given "*This is italic*", return "<i>This is italic</i>".
-
+#
 # Note: The console may not display HTML tags in strings when logging messages. Check
 # the browser console to see logs with tags included.
 import re
 
 from pytest import mark
 
+_PATTERN = re.compile(
+    r"""
+    (?<![*\w])    # Not preceded by *, _ or a letter/digit
+    ([*_])        # Group 1: the opening delimiter, a single * or _
+    (?![*_\s])    # Content does not start with *, _ or whitespace
+    (.+?)         # Group 2: the content, as short as possible
+    (?<![*_\s])   # Content does not end with *, _ or whitespace
+    \1            # Closing delimiter: same character as group 1
+    (?![*\w])     # Not followed by *, _ or a letter/digit
+    """,
+    re.VERBOSE,
+)
+
 
 def parse_italics(markdown: str) -> str:
-    """Convert Markdown italic syntax to HTML <i> tags.
+    """Parse Markdown italic text and convert it to HTML.
 
-    Handles both * and _ delimiters. Text must not have spaces adjacent
-    to delimiters. Delimiters must match (no mixing * and _).
+    Args:
+        markdown: The input text containing Markdown italic text.
+
+    Returns:
+        The text with Markdown italic text converted to HTML.
     """
-    # Pattern explanation:
-    # ([*_])           - Capture the opening delimiter (* or _)
-    # (\S(?:.*?\S)?)   - Capture content: non-space, optional middle, non-space end
-    # \1               - Backreference: closing delimiter must match opening
-    pattern = r'([*_])(\S(?:.*?\S)?)\1'
-
-    return re.sub(pattern, r'<i>\2</i>', markdown)
+    return _PATTERN.sub(r'<i>\2</i>', markdown)
 
 
 tests = [

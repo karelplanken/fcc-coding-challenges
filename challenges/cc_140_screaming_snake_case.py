@@ -3,48 +3,43 @@
 # SCREAMING_SNAKE_CASE
 # Given a string representing a variable name, return the variable name converted to
 # SCREAMING_SNAKE_CASE.
-
+#
 # The given variable names will be written in one of the following formats:
-
-# camelCase
-# PascalCase
-# snake_case
-# kebab-case
-# In the above formats, words are separated by an underscore (_), a hyphen (-), or a
-# new word starts with a capital letter.
-
+#
+# - camelCase
+# - PascalCase
+# - snake_case
+# - kebab-case
+#
+# In the above formats, words are separated by an underscore (_), a hyphen (-), or a new
+# word starts with a capital letter.
+#
 # To convert to SCREAMING_SNAKE_CASE:
-
-# Make all letters uppercase
-# Separate words with an underscore (_)
+#
+# - Make all letters uppercase
+# - Separate words with an underscore (_)
 from pytest import mark
 
-# One-liner solution (less efficient multiple string traversals):
-# def to_screaming_snake_case(variable_name: str) -> str:
-#     return '_'.join(
-#         (
-#             ''.join(
-#                 ' ' + char if char.isupper() else char
-#                 for char in variable_name.replace('_', ' ').replace('-', ' ')
-#             )
-#             .upper()
-#             .split()
-#         )
-#     )
 
-
-# More efficient solution (single string traversal):
 def to_screaming_snake_case(variable_name: str) -> str:
-    result = []
+    """Convert a variable name to SCREAMING_SNAKE_CASE.
+
+    Args:
+        variable_name: The variable name to convert.
+
+    Returns:
+        The variable name in SCREAMING_SNAKE_CASE.
+    """
+    result: list[str] = []
 
     for i, char in enumerate(variable_name):
         if char in '_-':
-            result.append('_')
+            result.extend('_')
         elif char.isupper() and i > 0 and variable_name[i - 1] not in '_-':
-            result.append('_')
-            result.append(char)
+            result.extend('_')
+            result.extend(char)
         else:
-            result.append(char.upper())
+            result.extend(char.upper())
 
     return ''.join(result)
 

@@ -4,26 +4,37 @@
 # Given the numbers of gallons of fuel currently in your airplane, and the required
 # number of liters of fuel to reach your destination, determine how many additional
 # gallons of fuel you should add.
-
-# 1 gallon equals 3.78541 liters.
-# If the airplane already has enough fuel, return 0.
-# You can only add whole gallons.
-# Do not include decimals in the return number.
+#
+# - 1 gallon equals 3.78541 liters.
+# - If the airplane already has enough fuel, return 0.
+# - You can only add whole gallons.
+# - Do not include decimals in the return number.
 from math import ceil
 
 from pytest import mark
 
+_LITERS_PER_GALLON = 3.78541
+
 
 def fuel_to_add(current_gallons: int, required_liters: int) -> int:
-    LITERS_PER_GALLON = 3.78541
-    GALLONS_PER_LITER = 1 / LITERS_PER_GALLON
-    required_gallons = required_liters * GALLONS_PER_LITER
+    """Return the number of gallons of fuel to add to reach the required liters.
+
+    If the airplane already has enough fuel, the number of gallons to add is 0.
+
+    Args:
+        current_gallons: The number of gallons of fuel currently in the airplane.
+        required_liters: The required number of liters of fuel to reach the destination.
+
+    Returns:
+        The number of additional gallons of fuel to add.
+    """
+    required_gallons = ceil(required_liters / _LITERS_PER_GALLON)
     gallons_needed = required_gallons - current_gallons
 
     if gallons_needed <= 0:
         return 0
 
-    return ceil(gallons_needed)
+    return gallons_needed
 
 
 tests = [

@@ -2,9 +2,10 @@
 
 # Sum of Divisors
 # Given a positive integer, return the sum of all its divisors.
-
-# A divisor is any integer that divides the number evenly (the remainder is 0).
-# Only count each divisor once.
+#
+# - A divisor is any integer that divides the number evenly (the remainder is 0).
+# - Only count each divisor once.
+#
 # For example, given 6, return 12 because the divisors of 6 are 1, 2, 3, and 6, and the
 # sum of those is 12.
 from pytest import mark
@@ -16,7 +17,14 @@ from pytest import mark
 
 # Optimized version that's much faster:
 def sum_divisors(n: int) -> int:
-    """Find sum of divisors by checking only up to sqrt(n)."""
+    """Find the sum of divisors by checking only up to sqrt(n).
+
+    Args:
+        n: The positive integer for which to find the sum of divisors.
+
+    Returns:
+        The sum of all divisors of n.
+    """
     if n == 1:
         return 1
 

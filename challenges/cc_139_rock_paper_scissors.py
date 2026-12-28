@@ -1,31 +1,39 @@
 """Daily Coding Challenge #139 (2025-12-27) - freeCodeCamp.org."""
 
 # Rock, Paper, Scissors
-# Given two strings, the first representing Player 1 and the second representing
-# Player 2, determine the winner of a match of Rock, Paper, Scissors.
-
-# The input strings will always be "Rock", "Paper", or "Scissors".
-# "Rock" beats "Scissors".
-# "Paper" beats "Rock".
-# "Scissors" beats "Paper".
+# Given two strings, the first representing Player 1 and the second representing Player
+# 2, determine the winner of a match of Rock, Paper, Scissors.
+#
+# - The input strings will always be "Rock", "Paper", or "Scissors".
+# - "Rock" beats "Scissors".
+# - "Paper" beats "Rock".
+# - "Scissors" beats "Paper".
+#
 # Return:
-
-# "Player 1 wins" if Player 1 wins.
-# "Player 2 wins" if Player 2 wins.
-# "Tie" if both players choose the same option.
+#
+# - "Player 1 wins" if Player 1 wins.
+# - "Player 2 wins" if Player 2 wins.
+# - "Tie" if both players choose the same option.
 from pytest import mark
 
 
 # Circular linked list representation of game rules:
 class Node:
+    """Node in a circular linked list representing a choice in Rock, Paper, Scissors."""
+
     def __init__(self, name: str) -> None:
+        """Initialize a Node with a name and default connections."""
         self.name = name
         self.beats: Node  # More descriptive than "next"
         self.loses_to: Node  # More descriptive than "previous"
 
 
 def setup_rps_graph() -> dict[str, Node]:
-    """Create circular linked list representing game rules."""
+    """Create circular linked list representing game rules.
+
+    Returns:
+        A dictionary mapping each choice to its corresponding Node.
+    """
     rock = Node('Rock')
     paper = Node('Paper')
     scissors = Node('Scissors')
@@ -49,6 +57,15 @@ RPS_GRAPH = setup_rps_graph()
 
 
 def rock_paper_scissors(player1: str, player2: str) -> str:
+    """Determine the winner of a Rock, Paper, Scissors match.
+
+    Args:
+        player1: The choice of Player 1.
+        player2: The choice of Player 2.
+
+    Returns:
+        The result of the match.
+    """
     rps1 = RPS_GRAPH[player1]
     rps2 = RPS_GRAPH[player2]
 
@@ -71,7 +88,7 @@ def rock_paper_scissors(player1: str, player2: str) -> str:
 #     return 'Player 2 wins'
 
 
-# # Map choices to numbers for modular arithmetic
+# Map choices to numbers for modular arithmetic
 # CHOICE_VALUE = {'Rock': 0, 'Paper': 1, 'Scissors': 2}
 
 
