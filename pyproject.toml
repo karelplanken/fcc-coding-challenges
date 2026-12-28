@@ -37,7 +37,7 @@ exclude = [
     # Challenges not reviewed yet, from 137 on. After a review, raise the start
     # here and in [tool.mypy], [tool.complexipy] and [tool.codespell]. Their
     # tests do run.
-    "challenges/cc_{14[3-9],1[5-9][0-9],[23][0-9][0-9]}_*.py",
+    "challenges/cc_{14[4-9],1[5-9][0-9],[23][0-9][0-9]}_*.py",
     ".bzr",
     ".direnv",
     ".eggs",
@@ -132,7 +132,7 @@ strict = true
 # Lets tests/ import from scripts/, also when checking a single file.
 mypy_path = "scripts"
 # Challenges not reviewed yet: see `exclude` in [tool.ruff].
-exclude = ['^challenges/cc_(14[3-9]|1[5-9][0-9]|[23][0-9][0-9])_']
+exclude = ['^challenges/cc_(14[4-9]|1[5-9][0-9]|[23][0-9][0-9])_']
 # Uncomment if you want file/module targeting instead of passing paths on the CLI:
 # files = ["challenges"]
 
@@ -149,7 +149,7 @@ extraPaths = ["scripts"]
 [tool.complexipy]
 max-complexity-allowed = 15
 # Challenges not reviewed yet: see `exclude` in [tool.ruff].
-exclude = ["challenges/cc_{14[3-9],1[5-9][0-9],[23][0-9][0-9]}_*.py"]
+exclude = ["challenges/cc_{14[4-9],1[5-9][0-9],[23][0-9][0-9]}_*.py"]
 
 # pytest / coverage -------------------------------------------------------------------
 # pythonpath puts scripts/ on sys.path, as running a script does, so tests/
@@ -181,4 +181,4 @@ exclude_also = [
 # codespell ---------------------------------------------------------------------------
 [tool.codespell]
 # The cc_ patterns are the challenges not reviewed yet: see `exclude` in [tool.ruff].
-skip = "*.lock,.venv,./challenges/cc_14[3-9]_*,./challenges/cc_1[5-9][0-9]_*,./challenges/cc_[23][0-9][0-9]_*"
+skip = "*.lock,.venv,./challenges/cc_14[4-9]_*,./challenges/cc_1[5-9][0-9]_*,./challenges/cc_[23][0-9][0-9]_*"
