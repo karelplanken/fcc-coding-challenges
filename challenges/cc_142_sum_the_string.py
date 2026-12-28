@@ -3,10 +3,10 @@
 # Sum the String
 # Given a string containing digits and other characters, return the sum of all numbers
 # in the string.
-
-# Treat consecutive digits as a single number. For example, "13" counts as 13,
-# not 1 + 3.
-# Ignore any non-digit characters.
+#
+# - Treat consecutive digits as a single number. For example, "13" counts as 13, not 1 +
+#   3.
+# - Ignore any non-digit characters.
 import re
 
 from pytest import mark
@@ -14,8 +14,15 @@ from pytest import mark
 
 # Concise:
 def string_sum(s: str) -> int:
+    """Return the sum of all numbers in the string.
+
+    Args:
+        s: The input containing digits and other characters.
+
+    Returns:
+        The sum of all numbers.
+    """
     return sum(map(int, re.findall(r'\d+', s)))
-    # return sum(int(match) for match in re.findall(r'\d+', s))
 
 
 # Append a non-digit sentinel (like a space) to force the final flush:
