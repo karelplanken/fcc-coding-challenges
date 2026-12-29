@@ -34,9 +34,9 @@ package = false
 # Where `shared` lives, so its imports are sorted as first-party.
 src = ["scripts"]
 exclude = [
-    # Challenges not reviewed yet, from 137 on. After a review, raise the start
-    # here and in [tool.mypy], [tool.complexipy] and [tool.codespell]. Their
-    # tests do run.
+    # Challenges not reviewed yet, from 144 on. After a review, raise the start
+    # here and in [tool.complexipy] and [tool.codespell]. They are type-checked,
+    # and their tests do run.
     "challenges/cc_{14[4-9],1[5-9][0-9],[23][0-9][0-9]}_*.py",
     ".bzr",
     ".direnv",
@@ -131,8 +131,6 @@ docstring-code-line-length = "dynamic"
 strict = true
 # Lets tests/ import from scripts/, also when checking a single file.
 mypy_path = "scripts"
-# Challenges not reviewed yet: see `exclude` in [tool.ruff].
-exclude = ['^challenges/cc_(14[4-9]|1[5-9][0-9]|[23][0-9][0-9])_']
 # Uncomment if you want file/module targeting instead of passing paths on the CLI:
 # files = ["challenges"]
 
