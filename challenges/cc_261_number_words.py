@@ -61,7 +61,7 @@ def get_number_words(n: int) -> str:
     return TENS[tens] if unit == 0 else f'{TENS[tens]}-{ONES[unit]}'
 
 
-tets = [
+tests = [
     (0, 'zero'),
     (10, 'ten'),
     (19, 'nineteen'),
@@ -75,12 +75,12 @@ tets = [
 ]
 
 
-@mark.parametrize('n, expected', tets)
+@mark.parametrize('n, expected', tests)
 def test_get_number_words(n: int, expected: str) -> None:
     """Test get_number_words function."""
     assert get_number_words(n) == expected
 
 
 if __name__ == '__main__':
-    n, expected = tets[9]
+    n, expected = tests[9]
     print(get_number_words(n))

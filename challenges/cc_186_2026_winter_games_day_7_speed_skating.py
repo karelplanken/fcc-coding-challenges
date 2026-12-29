@@ -37,7 +37,9 @@ tests = [
 
 
 @mark.parametrize('skater1, skater2, expected', tests)
-def test_largest_difference(skater1: list, skater2: list, expected: int) -> None:
+def test_largest_difference(
+    skater1: list[float], skater2: list[float], expected: int
+) -> None:
     """Test largest_difference function."""
     assert largest_difference(skater1, skater2) == expected
 

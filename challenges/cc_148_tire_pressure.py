@@ -28,7 +28,7 @@ def tire_status(pressures_psi: list[int], range_bar: list[float]) -> list[str]:
     ]
 
 
-tests = [
+tests: list[tuple[list[int], list[float], list[str]]] = [
     ([32, 28, 35, 29], [2, 3], ['Good', 'Low', 'Good', 'Low']),
     ([32, 28, 35, 30], [2, 2.3], ['Good', 'Low', 'High', 'Good']),
     ([29, 26, 31, 28], [2.1, 2.5], ['Low', 'Low', 'Good', 'Low']),

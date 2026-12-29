@@ -79,10 +79,13 @@ pass_filenames = false
 stages = ["pre-push"]
 
 # Format: ruff isort fixes + ruff format
+# --force-exclude: prek names the files, and ruff checks a named file even if
+# pyproject.toml excludes it. This skips the challenges not reviewed yet, as
+# `just check` does.
 [[repos.hooks]]
 id = "ruff-format"
 name = "ruff-format"
-entry = "just format"
+entry = "just format --force-exclude"
 language = "system"
 types = ["python"]
 stages = ["pre-commit"]
@@ -107,6 +110,9 @@ entry = "just check-complexity"
 language = "system"
 types = ["python"]
 stages = ["pre-commit"]
+# On the whole project, not the files prek names: complexipy checks a named
+# file even if pyproject.toml excludes it.
+pass_filenames = false
 
 # Spell checking — a venv dependency like the tools above, so it's a single
 # pin (pyproject.toml) rather than a second one to keep in sync here.

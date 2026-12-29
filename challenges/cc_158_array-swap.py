@@ -9,7 +9,7 @@ from typing import Any
 from pytest import mark
 
 
-def array_swap(arr: list[Any]) -> list[Any]:
+def array_swap[T](arr: list[T]) -> list[T]:
     return arr[::-1]
 
 
@@ -24,7 +24,7 @@ def array_swap(arr: list[Any]) -> list[Any]:
 #     return [b, a]
 
 
-tests = [
+tests: list[tuple[list[Any], list[Any]]] = [
     (['A', 'B'], ['B', 'A']),
     ([25, 20], [20, 25]),
     ([True, False], [False, True]),

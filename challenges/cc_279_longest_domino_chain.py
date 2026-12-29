@@ -46,7 +46,7 @@ def dfs(
 
 
 def get_longest_chain(dominoes: list[list[int]]) -> list[list[int]]:
-    best = []
+    best: list[list[int]] = []
 
     for idx, domino in enumerate(dominoes):
         best = dfs([domino], dominoes[:idx] + dominoes[idx + 1 :], best)
