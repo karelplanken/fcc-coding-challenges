@@ -15,7 +15,7 @@
 from pytest import mark
 
 
-def groundhog_day_prediction(appearance: bool) -> str:
+def groundhog_day_prediction(appearance: object) -> str:
     if not isinstance(appearance, bool):
         return 'No prediction this year.'
 
@@ -26,7 +26,7 @@ def groundhog_day_prediction(appearance: bool) -> str:
     )
 
 
-tests = [
+tests: list[tuple[object, str]] = [
     (True, "Looks like we'll have six more weeks of winter."),
     (False, "It's going to be an early spring."),
     (None, 'No prediction this year.'),
@@ -36,7 +36,7 @@ tests = [
 
 
 @mark.parametrize('appearance, expected', tests)
-def test_groundhog_day_prediction(appearance: bool, expected: str) -> None:
+def test_groundhog_day_prediction(appearance: object, expected: str) -> None:
     """Test groundhog_day_prediction function."""
     assert groundhog_day_prediction(appearance) == expected
 

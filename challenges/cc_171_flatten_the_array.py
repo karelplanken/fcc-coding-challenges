@@ -3,10 +3,12 @@
 # Given an array that contains nested arrays, return a new array with all values
 # flattened into a single, one-dimensional array. Retain the original order of the
 # items in the arrays.
+from typing import Any
+
 from pytest import mark
 
 
-def flatten(arr: list) -> list:
+def flatten(arr: list[Any]) -> list[Any]:
     flat_list = []
     for el in arr:
         # Base case:
@@ -45,7 +47,7 @@ def flatten(arr: list) -> list:
 
 #     return result
 
-tests = [
+tests: list[tuple[list[Any], list[Any]]] = [
     ([1, [2, 3], 4], [1, 2, 3, 4]),
     ([5, [4, [3, 2]], 1], [5, 4, 3, 2, 1]),
     (['A', [[[['B']]]], 'C'], ['A', 'B', 'C']),
@@ -70,7 +72,7 @@ tests = [
 
 
 @mark.parametrize('arr,expected', tests)
-def test_flatten(arr: list, expected: list) -> None:
+def test_flatten(arr: list[Any], expected: list[Any]) -> None:
     """Test flatten function."""
     assert flatten(arr) == expected
 

@@ -49,7 +49,7 @@ class MedalWinner:
 
 
 def count_medals(winners: list[list[str]]) -> str:
-    medal_winners = defaultdict(MedalWinner)
+    medal_winners: dict[str, MedalWinner] = defaultdict(MedalWinner)
 
     for row in winners:
         country_gold, country_silver, country_bronze = row

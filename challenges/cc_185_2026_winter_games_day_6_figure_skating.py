@@ -17,7 +17,7 @@ def compute_score(judge_scores: list[float], *penalties: float) -> float:
     return sum(sorted(judge_scores)[1:-1]) - sum(penalties)
 
 
-tests = [
+tests: list[tuple[list[float], tuple[float, ...], float]] = [
     ([10, 8, 9, 6, 9, 8, 8, 9, 7, 7], (1,), 64),
     ([10, 10, 10, 10, 10, 10, 10, 10, 10, 10], (), 80),
     ([10, 8, 9, 10, 9, 8, 8, 9, 10, 7], (1, 2, 1), 67),
@@ -28,7 +28,7 @@ tests = [
 
 @mark.parametrize('judge_scores, penalties, expected', tests)
 def test_compute_score(
-    judge_scores: list[float], penalties: tuple[float], expected: float
+    judge_scores: list[float], penalties: tuple[float, ...], expected: float
 ) -> None:
     """Test compute_score function."""
     assert compute_score(judge_scores, *penalties) == expected
