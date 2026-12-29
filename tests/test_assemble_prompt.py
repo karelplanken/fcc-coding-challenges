@@ -39,6 +39,16 @@ def test_splits_a_solved_challenge() -> None:
     assert parts.tests == 'tests = [\n    (1, 2),\n]'
 
 
+@pytest.mark.parametrize('start', ["@mark.parametrize('n', [1])\n", ''])
+def test_splits_a_challenge_without_tests_list(start: str) -> None:
+    """The tests then start at the test function or its decorator."""
+    tests = f'{start}def test_double(n: int = 1) -> None:\n    assert double(n) == 2'
+    solution = SOLVED.partition('tests = [')[0]
+    parts = prompt.parse_challenge_file(f'{solution}{tests}\n')
+    assert parts.solution.endswith('return 2 * n')
+    assert parts.tests == tests
+
+
 @pytest.mark.parametrize(
     ('contents', 'message'),
     [

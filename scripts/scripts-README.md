@@ -38,7 +38,7 @@ You can also target a challenge by its number:
 fb-fcc-dcc 293
 ```
 
-Run from anywhere. The script looks for the challenge file in `~/python-projects/fcc-coding-challenges/challenges/` by default, or accepts a path directly.
+Run from anywhere. The script looks for the challenge file in this repo's `challenges/` folder by default, or accepts a path directly.
 
 ## Setup
 
@@ -78,8 +78,8 @@ The Python script parses your challenge `.py` file based on this fixed structure
 |---------|----------|
 | Header | Line 1 — a module docstring: `"""Daily Coding Challenge #NNN (YYYY-MM-DD) - freeCodeCamp.org."""` |
 | Description | Line 2 is blank; line 3 is `# <Challenge Name>`; the rest continues until the first `from`/`import` line |
-| Solution | From first `from`/`import` until `tests = [` |
-| Tests | From `tests = [` to end of file |
+| Solution | From first `from`/`import` until the tests |
+| Tests | From the `tests` list to end of file; without a `tests` list, from the test function or its `@mark` decorator |
 
 Before parsing, the bash wrapper validates that line 1 is a module docstring, line 2 is blank, and line 3 starts with `# ` — printing a clear error and exiting if the file doesn't match. The challenge name is always taken from line 3.
 

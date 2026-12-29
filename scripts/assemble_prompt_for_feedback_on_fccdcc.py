@@ -9,7 +9,8 @@ The challenge file should have the following structure:
         \"\"\"Daily Coding challenge #<number> (<date>) - freeCodeCamp.org.\"\"\"
     - Description section starting with a line prefixed by '#'
     - Solution section starting with import statements
-    - Tests section starting with the line 'tests = ['
+    - Tests section starting with the 'tests' list or, without one, with the test
+      function or its '@mark' decorator
 """
 
 import re
@@ -22,7 +23,7 @@ HEADER_PATTERN: Final[re.Pattern[str]] = re.compile(
     r'^"""Daily Coding Challenge #\d+ \(\d{4}-\d{2}-\d{2}\) - freeCodeCamp\.org\."""$'
 )
 DESCRIPTION_PREFIX: Final[str] = '#'
-TESTS_MARKER: Final[str] = 'tests'
+TESTS_PREFIXES: Final[tuple[str, ...]] = ('tests', '@mark.', 'def test_')
 IMPORT_PREFIXES: Final[tuple[str, str]] = ('from', 'import')
 
 
@@ -124,7 +125,7 @@ def find_section_boundaries(lines: list[str]) -> tuple[int, int]:
         -1,
     )
     tests_start_index = next(
-        (index for index, line in enumerate(lines) if line.startswith(TESTS_MARKER)),
+        (index for index, line in enumerate(lines) if line.startswith(TESTS_PREFIXES)),
         -1,
     )
 

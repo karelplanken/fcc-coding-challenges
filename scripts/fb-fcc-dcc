@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+script_dir="$(cd -- "$(dirname -- "$0")" && pwd)"
+
 usage() {
     printf 'Usage: %s <challenge-file|number>\n' "$(basename -- "$0")" >&2
 }
 
 resolve_challenge_path() {
     local challenge_arg="$1"
-    local challenges_dir="$HOME/python-projects/fcc-coding-challenges/challenges"
+    local challenges_dir="${script_dir%/*}/challenges"
 
     if [[ "$challenge_arg" =~ ^[0-9]+$ ]]; then
         local padded_number matches
@@ -88,9 +90,6 @@ main() {
 
     local challenge_name
     challenge_name="$(extract_challenge_name "$challenge_path")"
-
-    local script_dir
-    script_dir="$(cd -- "$(dirname -- "$0")" && pwd)"
 
     local prompt
     prompt="$(
