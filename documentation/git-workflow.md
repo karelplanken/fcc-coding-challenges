@@ -25,12 +25,17 @@ gh pr create \
   --body "Adds all 202 completed freeCodeCamp Python coding challenges." \
   --base main
 gh pr view --web
+gh pr checks --watch
 gh pr merge --squash --delete-branch
 ```
 
 > `gh pr merge --squash --delete-branch` squash-merges the PR, fast-forwards
 > local `main` to match `origin/main`, switches to `main`, and deletes both the
 > local and remote feature branch. No further sync needed.
+>
+> `gh pr checks --watch` waits until CI has finished: `main` only accepts a merge
+> once both CI jobs have passed. If it says "no checks reported", wait a few
+> seconds and try again.
 
 **Monthly branch (start of each month) — historical:**
 ```bash
@@ -81,6 +86,7 @@ gh pr create \
   --body "Review and refactor pass for freeCodeCamp Python solutions <number start>–<number end>." \
   --base main
 gh pr view --web
+gh pr checks --watch
 gh pr merge --squash --delete-branch
 git switch -c feat/rev-ref-<month>
 ```
@@ -158,6 +164,7 @@ gh pr create \
   --title "docs: update README" \
   --body "Updates README with latest info." \
   --base main
+gh pr checks --watch
 gh pr merge --squash --delete-branch
 ```
 
@@ -187,6 +194,7 @@ gh pr create \
   --title "docs: update README" \
   --body "Updates README with latest info." \
   --base main
+gh pr checks --watch
 gh pr merge --squash
 ```
 
