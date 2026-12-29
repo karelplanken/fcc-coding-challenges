@@ -223,11 +223,3 @@ __marimo__/
 docs-todos-scripts/
 .claude/
 .temp/
-
-# Challenge description retrieval
-get-fcc-dcc-desc
-get_challenge_url.py
-process_challenge_description.py
-todo-get-fcc-dcc.md
-todo.md
-trial.py
