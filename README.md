@@ -9,18 +9,19 @@
 
 Personal repository of my Python solutions to the
 [freeCodeCamp Daily Coding Challenges](https://www.freecodecamp.org/learn/daily-coding-challenge/archive).
-A new puzzle drops every day at midnight US Central time. This repo tracks my
-ongoing progress, starting from the archive of past challenges.
+The daily series ended on 2026-08-10 with challenge #365, and this repo has a
+solution file for all 365 challenges.
 
 ---
 
 ## About the Challenges
 
-freeCodeCamp's Daily Coding Challenges are short programming puzzles designed to
-keep your skills sharp through consistent practice. Each challenge is available
-in both Python and JavaScript — this repo contains Python solutions only.
+freeCodeCamp's Daily Coding Challenges were a series of short programming puzzles
+designed to keep your skills sharp through consistent practice. Each challenge
+is available in both Python and JavaScript — this repo contains Python solutions
+only.
 
-- 📅 **New challenge:** every day at midnight US Central
+- 📅 **Series:** 365 daily challenges, completed on 2026-08-10
 - 🗂️ **Archive:** browse and solve past challenges at your own pace
 - 📱 **Platforms:** [freeCodeCamp website](https://www.freecodecamp.org/learn/daily-coding-challenge/archive) and mobile app (iOS / Android)
 
@@ -172,30 +173,15 @@ their tests do run. After a review, raise the first number to leave out: it's in
 
 ### Git hooks
 
-First time, right after generating the project:
+After a fresh clone:
 
 ```bash
-just install                  # if you haven't yet
-git init -b main
-git add -A
-git commit -m "chore: generate project from template"
+just install
 just install-hooks            # installs prek's git hook shims (see prek.toml)
 ```
 
-Commit the generated files on `main` *before* installing the hooks: once
-they're installed, commits on `main` are blocked and all work happens on
-branches. In a fresh clone, only `just install` and `just install-hooks`
-are needed.
-
-Adding a remote, now or later, is the same either way; the first push of
-`main` to an empty remote passes the hooks:
-
-```bash
-git remote add origin <url>
-git push -u origin main
-```
-
-Or, with the GitHub CLI installed: `gh repo create --source . --push`.
+Once the hooks are installed, commits on `main` are blocked and all work
+happens on branches.
 
 The hooks run formatting, type checks, complexity checks, generic file
 hygiene, spell checking and secret scanning before each commit; commit
