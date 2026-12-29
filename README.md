@@ -1,5 +1,6 @@
 # freeCodeCamp Daily Coding Challenges — Python Solutions
 
+![CI](https://github.com/karelplanken/fcc-coding-challenges/actions/workflows/ci.yml/badge.svg?branch=main)
 ![GitHub last commit](https://img.shields.io/github/last-commit/karelplanken/fcc-coding-challenges?color=blue)
 ![GitHub repo size](https://img.shields.io/github/repo-size/karelplanken/fcc-coding-challenges?color=orange)
 ![License](https://img.shields.io/github/license/karelplanken/fcc-coding-challenges?color=success)
@@ -10,7 +11,8 @@
 Personal repository of my Python solutions to the
 [freeCodeCamp Daily Coding Challenges](https://www.freecodecamp.org/learn/daily-coding-challenge/archive).
 The daily series ended on 2026-08-10 with challenge #365, and this repo has a
-solution file for all 365 challenges.
+solution file for all 365 challenges. I'm now reviewing and refactoring them
+month by month: challenges 1–143 are done.
 
 ---
 
@@ -32,7 +34,7 @@ only.
 I treat these challenges as deliberate practice for my own problem-solving
 skills, so I intentionally avoid AI assistance during the solving phase.
 
-- I start by turning off GitHub Copilot (and similar guardrails)
+- I start by turning off GitHub Copilot (and similar assistants)
 - I copy the challenge description from freeCodeCamp and solve it on my own
   first
 - For harder problems, I sketch pseudocode and think explicitly about:
@@ -68,6 +70,10 @@ Every solution in this repo follows the same conventions:
 - **pytest** — each solution includes tests and can be run with `pytest`
 - **mypy --strict** — all solutions pass strict static type checking
 
+The solutions I've reviewed so far (1–143) also have docstrings and pass Ruff
+with nearly all rules enabled, a cognitive complexity limit and a spell check.
+The rest follow as the review progresses.
+
 ---
 
 ## Running the Solutions
@@ -77,6 +83,9 @@ Every solution in this repo follows the same conventions:
 ```bash
 # Install uv (if not already installed)
 curl -Ls https://astral.sh/uv/install.sh | sh
+
+# Install just, the command runner (if not already installed)
+uv tool install rust-just
 
 # Install dependencies
 just install
@@ -165,9 +174,9 @@ fcc-coding-challenges/
 ## Development
 
 `just check` runs every check on the project. Challenges that haven't been
-reviewed yet are left out of the lint, type, complexity and spelling checks, but
-their tests do run. After a review, raise the first number to leave out: it's in
-`pyproject.toml` four times, in `[tool.ruff]`, `[tool.mypy]`,
+reviewed yet are left out of the lint, complexity and spelling checks, but they
+are type-checked and their tests do run. After a review, raise the first number
+to leave out: it's in `pyproject.toml` three times, in `[tool.ruff]`,
 `[tool.complexipy]` and `[tool.codespell]`. To check one file earlier, name it:
 `just check-no-test challenges/<name>.py`.
 
@@ -247,11 +256,12 @@ picked a release rather than a pre-release (`-rc`) tag.
 
 ## Workflow
 
-This repo follows a branch-per-month workflow to keep `main` clean:
+The daily series is over, so I now review and refactor the solutions one month's
+slice at a time. This repo follows a branch-per-month workflow to keep `main`
+clean:
 
-- A new branch `chore/cc-<month>-<year>` is created at the start of
-  each month
-- Each day's solution gets its own commit
+- A new branch `feat/rev-ref-<month>` is created at the start of each month
+- Each reviewed challenge gets its own commit
 - At month-end, a PR is opened and squash-merged into `main`
 
 Full details, including the `gh` CLI commands used for branching and merging, are in [`documentation/git-workflow.md`](documentation/git-workflow.md). A running list of challenges I found particularly hard — worth revisiting later — is kept in [`documentation/hard-challenges.md`](documentation/hard-challenges.md).
@@ -263,6 +273,7 @@ Full details, including the `gh` CLI commands used for branching and merging, ar
 - 🔗 [freeCodeCamp Daily Coding Challenge](https://www.freecodecamp.org/learn/daily-coding-challenge/2026-03-01)
 - 🗂️ [Challenge Archive](https://www.freecodecamp.org/learn/daily-coding-challenge/archive)
 - 📰 [Announcement article](https://www.freecodecamp.org/news/introducing-freecodecamp-daily-python-and-javascript-challenges-solve-a-new-programming-puzzle-every-day/)
+- 💬 [My forum post: Solve First, Then Ask AI](https://forum.freecodecamp.org/t/solve-first-then-ask-ai-how-a-year-of-daily-coding-challenges-taught-me-more-by-delaying-the-help/799240)
 
 ---
 
