@@ -4,7 +4,7 @@
 ![GitHub last commit](https://img.shields.io/github/last-commit/karelplanken/fcc-coding-challenges?color=blue)
 ![GitHub repo size](https://img.shields.io/github/repo-size/karelplanken/fcc-coding-challenges?color=orange)
 ![License](https://img.shields.io/github/license/karelplanken/fcc-coding-challenges?color=success)
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.14%2B-blue?logo=python&logoColor=white)
 ![Challenges](https://img.shields.io/badge/Challenges-365-brightgreen)
 ![freeCodeCamp](https://img.shields.io/badge/freeCodeCamp-solutions-0a0a23?logo=freecodecamp&logoColor=white&color=purple)
 
@@ -12,7 +12,7 @@ Personal repository of my Python solutions to the
 [freeCodeCamp Daily Coding Challenges](https://www.freecodecamp.org/learn/daily-coding-challenge/archive).
 The daily series ended on 2026-08-10 with challenge #365, and this repo has a
 solution file for all 365 challenges. I'm now reviewing and refactoring them
-month by month: challenges 1–143 are done.
+month by month.
 
 ---
 
@@ -70,9 +70,10 @@ Every solution in this repo follows the same conventions:
 - **pytest** — each solution includes tests and can be run with `pytest`
 - **mypy --strict** — all solutions pass strict static type checking
 
-The solutions I've reviewed so far (1–143) also have docstrings and pass Ruff
-with nearly all rules enabled, a cognitive complexity limit and a spell check.
-The rest follow as the review progresses.
+The solutions I've reviewed so far also have docstrings and pass Ruff with nearly
+all rules enabled, a cognitive complexity limit and a spell check. The rest
+follow as the review progresses; [`pyproject.toml`](pyproject.toml) lists the
+challenges still to do.
 
 ---
 
@@ -81,6 +82,10 @@ The rest follow as the review progresses.
 ### Prerequisites
 
 ```bash
+# Clone the repo
+git clone https://github.com/karelplanken/fcc-coding-challenges.git
+cd fcc-coding-challenges
+
 # Install uv (if not already installed)
 curl -Ls https://astral.sh/uv/install.sh | sh
 
@@ -137,9 +142,9 @@ It replaced a manual habit — copying the challenge description and a finished 
 
 ### Design principles followed throughout
 
-- **Bash orchestrates, Python processes.** Bash never parses data, Python never touches the network or the shell.
+- **Bash orchestrates, Python processes.** Bash finds the file and checks its first three lines; Python does the actual parsing and never touches the network or the shell.
 - **Errors are owned by whoever detects them.** The Python script prints clear errors to stderr and exits non-zero; bash stops on failure without adding redundant commentary.
-- **No hardcoded paths.** The script resolves its own location via `$(dirname "$0")`.
+- **No hardcoded paths.** The bash script resolves its own location via `$(dirname "$0")` and finds the challenges from there.
 - **Standard library first.** The Python script avoids third-party dependencies, so it runs anywhere `uv` and Python are available.
 
 ---
@@ -148,11 +153,18 @@ It replaced a manual habit — copying the challenge description and a finished 
 
 ```
 fcc-coding-challenges/
+├── .github
+│   └── workflows
+│       └── ci.yml
 ├── LICENSE
 ├── README.md
 ├── challenges
 │   ├── cc_001_vowel_balance.py
 │   ├── cc_002_base_check.py
+│   └── ...
+├── descriptions
+│   ├── cc_001_vowel_balance_description.md
+│   ├── cc_002_base_check_description.md
 │   └── ...
 ├── documentation
 │   ├── generate-feedback-prompt.md
@@ -270,8 +282,7 @@ Full details, including the `gh` CLI commands used for branching and merging, ar
 
 ## Links
 
-- 🔗 [freeCodeCamp Daily Coding Challenge](https://www.freecodecamp.org/learn/daily-coding-challenge/2026-03-01)
-- 🗂️ [Challenge Archive](https://www.freecodecamp.org/learn/daily-coding-challenge/archive)
+- 🗂️ [freeCodeCamp Daily Coding Challenge archive](https://www.freecodecamp.org/learn/daily-coding-challenge/archive)
 - 📰 [Announcement article](https://www.freecodecamp.org/news/introducing-freecodecamp-daily-python-and-javascript-challenges-solve-a-new-programming-puzzle-every-day/)
 - 💬 [My forum post: Solve First, Then Ask AI](https://forum.freecodecamp.org/t/solve-first-then-ask-ai-how-a-year-of-daily-coding-challenges-taught-me-more-by-delaying-the-help/799240)
 

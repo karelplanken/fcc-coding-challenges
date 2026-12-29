@@ -21,13 +21,12 @@ upgrade:
 
 # Git hooks -----------------------------------------------------------------------------
 
-# Needs a git repo with the first commit already on main: see "Git hooks" in
-# README.md. Fails rather than running `git init` itself.
+# Needs a git clone of the repo: see "Git hooks" in README.md.
 # Install prek's git hook shims (reads hook types from prek.toml).
 install-hooks:
     @git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { \
-        echo 'error: not a git repository. Run `git init` and commit the generated' >&2; \
-        echo 'files on main first, then `just install-hooks`: see "Git hooks" in README.md.' >&2; \
+        echo 'error: not a git repository. Clone the repo with git, then run' >&2; \
+        echo '`just install-hooks` in it: see "Git hooks" in README.md.' >&2; \
         exit 1; }
     uv run --frozen prek install
 
