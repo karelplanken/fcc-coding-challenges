@@ -34,7 +34,7 @@ package = false
 # Where `shared` lives, so its imports are sorted as first-party.
 src = ["scripts"]
 exclude = [
-    # Challenges not reviewed yet, from 144 on. After a review, raise the start
+    # Challenges not reviewed yet. After a review, raise the first number
     # here and in [tool.complexipy] and [tool.codespell]. They are type-checked,
     # and their tests do run.
     "challenges/cc_{14[4-9],1[5-9][0-9],[23][0-9][0-9]}_*.py",

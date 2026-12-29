@@ -1,26 +1,29 @@
 # freeCodeCamp Daily Coding Challenges — Python Solutions
 
+![CI](https://github.com/karelplanken/fcc-coding-challenges/actions/workflows/ci.yml/badge.svg?branch=main)
 ![GitHub last commit](https://img.shields.io/github/last-commit/karelplanken/fcc-coding-challenges?color=blue)
 ![GitHub repo size](https://img.shields.io/github/repo-size/karelplanken/fcc-coding-challenges?color=orange)
 ![License](https://img.shields.io/github/license/karelplanken/fcc-coding-challenges?color=success)
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.14%2B-blue?logo=python&logoColor=white)
 ![Challenges](https://img.shields.io/badge/Challenges-365-brightgreen)
 ![freeCodeCamp](https://img.shields.io/badge/freeCodeCamp-solutions-0a0a23?logo=freecodecamp&logoColor=white&color=purple)
 
 Personal repository of my Python solutions to the
 [freeCodeCamp Daily Coding Challenges](https://www.freecodecamp.org/learn/daily-coding-challenge/archive).
-A new puzzle drops every day at midnight US Central time. This repo tracks my
-ongoing progress, starting from the archive of past challenges.
+The daily series ended on 2026-08-10 with challenge #365, and this repo has a
+solution file for all 365 challenges. I'm now reviewing and refactoring them
+month by month.
 
 ---
 
 ## About the Challenges
 
-freeCodeCamp's Daily Coding Challenges are short programming puzzles designed to
-keep your skills sharp through consistent practice. Each challenge is available
-in both Python and JavaScript — this repo contains Python solutions only.
+freeCodeCamp's Daily Coding Challenges were a series of short programming puzzles
+designed to keep your skills sharp through consistent practice. Each challenge
+is available in both Python and JavaScript — this repo contains Python solutions
+only.
 
-- 📅 **New challenge:** every day at midnight US Central
+- 📅 **Series:** 365 daily challenges, completed on 2026-08-10
 - 🗂️ **Archive:** browse and solve past challenges at your own pace
 - 📱 **Platforms:** [freeCodeCamp website](https://www.freecodecamp.org/learn/daily-coding-challenge/archive) and mobile app (iOS / Android)
 
@@ -31,7 +34,7 @@ in both Python and JavaScript — this repo contains Python solutions only.
 I treat these challenges as deliberate practice for my own problem-solving
 skills, so I intentionally avoid AI assistance during the solving phase.
 
-- I start by turning off GitHub Copilot (and similar guardrails)
+- I start by turning off GitHub Copilot (and similar assistants)
 - I copy the challenge description from freeCodeCamp and solve it on my own
   first
 - For harder problems, I sketch pseudocode and think explicitly about:
@@ -67,6 +70,11 @@ Every solution in this repo follows the same conventions:
 - **pytest** — each solution includes tests and can be run with `pytest`
 - **mypy --strict** — all solutions pass strict static type checking
 
+The solutions I've reviewed so far also have docstrings and pass Ruff with nearly
+all rules enabled, a cognitive complexity limit and a spell check. The rest
+follow as the review progresses; [`pyproject.toml`](pyproject.toml) lists the
+challenges still to do.
+
 ---
 
 ## Running the Solutions
@@ -74,8 +82,15 @@ Every solution in this repo follows the same conventions:
 ### Prerequisites
 
 ```bash
+# Clone the repo
+git clone https://github.com/karelplanken/fcc-coding-challenges.git
+cd fcc-coding-challenges
+
 # Install uv (if not already installed)
 curl -Ls https://astral.sh/uv/install.sh | sh
+
+# Install just, the command runner (if not already installed)
+uv tool install rust-just
 
 # Install dependencies
 just install
@@ -127,9 +142,9 @@ It replaced a manual habit — copying the challenge description and a finished 
 
 ### Design principles followed throughout
 
-- **Bash orchestrates, Python processes.** Bash never parses data, Python never touches the network or the shell.
+- **Bash orchestrates, Python processes.** Bash finds the file and checks its first three lines; Python does the actual parsing and never touches the network or the shell.
 - **Errors are owned by whoever detects them.** The Python script prints clear errors to stderr and exits non-zero; bash stops on failure without adding redundant commentary.
-- **No hardcoded paths.** The script resolves its own location via `$(dirname "$0")`.
+- **No hardcoded paths.** The bash script resolves its own location via `$(dirname "$0")` and finds the challenges from there.
 - **Standard library first.** The Python script avoids third-party dependencies, so it runs anywhere `uv` and Python are available.
 
 ---
@@ -138,11 +153,18 @@ It replaced a manual habit — copying the challenge description and a finished 
 
 ```
 fcc-coding-challenges/
+├── .github
+│   └── workflows
+│       └── ci.yml
 ├── LICENSE
 ├── README.md
 ├── challenges
 │   ├── cc_001_vowel_balance.py
 │   ├── cc_002_base_check.py
+│   └── ...
+├── descriptions
+│   ├── cc_001_vowel_balance_description.md
+│   ├── cc_002_base_check_description.md
 │   └── ...
 ├── documentation
 │   ├── generate-feedback-prompt.md
@@ -164,38 +186,23 @@ fcc-coding-challenges/
 ## Development
 
 `just check` runs every check on the project. Challenges that haven't been
-reviewed yet are left out of the lint, type, complexity and spelling checks, but
-their tests do run. After a review, raise the first number to leave out: it's in
-`pyproject.toml` four times, in `[tool.ruff]`, `[tool.mypy]`,
+reviewed yet are left out of the lint, complexity and spelling checks, but they
+are type-checked and their tests do run. After a review, raise the first number
+to leave out: it's in `pyproject.toml` three times, in `[tool.ruff]`,
 `[tool.complexipy]` and `[tool.codespell]`. To check one file earlier, name it:
 `just check-no-test challenges/<name>.py`.
 
 ### Git hooks
 
-First time, right after generating the project:
+After a fresh clone:
 
 ```bash
-just install                  # if you haven't yet
-git init -b main
-git add -A
-git commit -m "chore: generate project from template"
+just install
 just install-hooks            # installs prek's git hook shims (see prek.toml)
 ```
 
-Commit the generated files on `main` *before* installing the hooks: once
-they're installed, commits on `main` are blocked and all work happens on
-branches. In a fresh clone, only `just install` and `just install-hooks`
-are needed.
-
-Adding a remote, now or later, is the same either way; the first push of
-`main` to an empty remote passes the hooks:
-
-```bash
-git remote add origin <url>
-git push -u origin main
-```
-
-Or, with the GitHub CLI installed: `gh repo create --source . --push`.
+Once the hooks are installed, commits on `main` are blocked and all work
+happens on branches.
 
 The hooks run formatting, type checks, complexity checks, generic file
 hygiene, spell checking and secret scanning before each commit; commit
@@ -261,11 +268,12 @@ picked a release rather than a pre-release (`-rc`) tag.
 
 ## Workflow
 
-This repo follows a branch-per-month workflow to keep `main` clean:
+The daily series is over, so I now review and refactor the solutions one month's
+slice at a time. This repo follows a branch-per-month workflow to keep `main`
+clean:
 
-- A new branch `chore/cc-<month>-<year>` is created at the start of
-  each month
-- Each day's solution gets its own commit
+- A new branch `feat/rev-ref-<month>` is created at the start of each month
+- Each reviewed challenge gets its own commit
 - At month-end, a PR is opened and squash-merged into `main`
 
 Full details, including the `gh` CLI commands used for branching and merging, are in [`documentation/git-workflow.md`](documentation/git-workflow.md). A running list of challenges I found particularly hard — worth revisiting later — is kept in [`documentation/hard-challenges.md`](documentation/hard-challenges.md).
@@ -274,9 +282,9 @@ Full details, including the `gh` CLI commands used for branching and merging, ar
 
 ## Links
 
-- 🔗 [freeCodeCamp Daily Coding Challenge](https://www.freecodecamp.org/learn/daily-coding-challenge/2026-03-01)
-- 🗂️ [Challenge Archive](https://www.freecodecamp.org/learn/daily-coding-challenge/archive)
+- 🗂️ [freeCodeCamp Daily Coding Challenge archive](https://www.freecodecamp.org/learn/daily-coding-challenge/archive)
 - 📰 [Announcement article](https://www.freecodecamp.org/news/introducing-freecodecamp-daily-python-and-javascript-challenges-solve-a-new-programming-puzzle-every-day/)
+- 💬 [My forum post: Solve First, Then Ask AI](https://forum.freecodecamp.org/t/solve-first-then-ask-ai-how-a-year-of-daily-coding-challenges-taught-me-more-by-delaying-the-help/799240)
 
 ---
 
