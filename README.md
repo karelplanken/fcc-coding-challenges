@@ -126,8 +126,6 @@ One small tool removes the repetitive part of the review routine — assembling 
 fb-fcc-dcc <challenge-file.py|number>    # assemble a review prompt, copy to clipboard
 ```
 
-> A companion tool, `get-fcc-dcc`, used to fetch new challenge files automatically. It was removed once freeCodeCamp's daily series ended (2026-08-10, challenge #365) and its GitHub Code Search API dependency stopped returning usable results. It may be rebuilt as a separate, dedicated project outside this repo.
-
 ### How it was built
 
 `fb-fcc-dcc` was built through a deliberate division of labor:
@@ -171,13 +169,19 @@ fcc-coding-challenges/
 │   ├── git-workflow.md
 │   └── hard-challenges.md
 ├── justfile
-├── pyproject.toml
 ├── prek.toml
+├── pyproject.toml
 ├── scripts
 │   ├── assemble_prompt_for_feedback_on_fccdcc.py
 │   ├── fb-fcc-dcc
+│   ├── get-fcc-dcc-desc
+│   ├── get_challenge_url.py
+│   ├── process_challenge_description.py
 │   └── scripts-README.md
 ├── tests
+│   ├── test_assemble_prompt.py
+│   ├── test_get_challenge_url.py
+│   └── test_process_challenge_description.py
 └── uv.lock
 ```
 
