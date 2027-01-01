@@ -5,36 +5,47 @@
 # activities and contains three integers: the number of steps walked that day, the
 # minutes of screen time that day, and the number of pages read that day; determine if
 # you are keeping your resolutions.
-
-# The first sub-array is day 1, and second day 2, and so on.
+#
+# - The first sub-array is day 1, and second day 2, and so on.
+#
 # A day is considered successful if all three of the following goals are met:
-
-# You walked at least 10,000 steps.
-# You had no more than 120 minutes of screen time.
-# You read at least five pages.
+#
+# - You walked at least 10,000 steps.
+# - You had no more than 120 minutes of screen time.
+# - You read at least five pages.
+#
 # If all of the given days are successful, return "Resolution on track: N day streak."
 # Where N is the number of successful days.
-
-# If one or more days is not a success,
-# return "Resolution failed on day X: N day streak.". Where X is the day number of the
-# first unsuccessful day, and N is the number of successful days before the first
-# unsuccessful day.
+#
+# If one or more days is not a success, return "Resolution failed on day X: N day
+# streak.". Where X is the day number of the first unsuccessful day, and N is the number
+# of successful days before the first unsuccessful day.
 from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
 from pytest import mark
 
-TARGET = MappingProxyType({'steps': 10_000, 'screen_time': 120, 'pages': 5})
+_TARGET = MappingProxyType({'steps': 10_000, 'screen_time': 120, 'pages': 5})
 
 
 @dataclass(frozen=True)
 class DayData:
+    """Data class for a single day's resolution data."""
+
     steps: int
     screen_time: int
     pages: int
 
     def meets_goals(self, targets: Mapping[str, int]) -> bool:
+        """Check if the day's data meets the resolution goals.
+
+        Args:
+            targets: Target values for steps, screen time, and pages.
+
+        Returns:
+            If the day's data meets all the resolution goals.
+        """
         return (
             self.steps >= targets['steps']
             and self.screen_time <= targets['screen_time']
@@ -43,8 +54,16 @@ class DayData:
 
 
 def resolution_streak(days: list[list[int]]) -> str:
+    """Determine if the resolution streak is on track or failed.
+
+    Args:
+        days: Resolution data for each day as [steps, screen_time, pages].
+
+    Returns:
+        Indication of whether the resolution streak is on track or failed.
+    """
     for day_number, day_data in enumerate(DayData(*day) for day in days):
-        if not day_data.meets_goals(TARGET):
+        if not day_data.meets_goals(_TARGET):
             return (
                 f'Resolution failed on day {day_number + 1}: {day_number} day streak.'
             )
