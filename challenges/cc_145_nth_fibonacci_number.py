@@ -2,14 +2,22 @@
 
 # Nth Fibonacci Number
 # Given an integer n, return the nth number in the fibonacci sequence.
-
+#
 # The Fibonacci sequence is a series of numbers where each number is the sum of the two
-# preceding ones. The first 10 numbers in the sequence
-# are 0, 1, 1, 2, 3, 5, 8, 13, 21, 34.
+# preceding ones. The first 10 numbers in the sequence are 0, 1, 1, 2, 3, 5, 8, 13, 21,
+# 34.
 from pytest import mark
 
 
 def nth_fibonacci(n: int) -> int:
+    """Return the nth number in the fibonacci sequence.
+
+    Args:
+        n: The position in the fibonacci sequence to return.
+
+    Returns:
+        The nth number in the fibonacci sequence.
+    """
     if n <= 2:
         return n - 1  # Returns 0 for n=1, 1 for n=2
 
